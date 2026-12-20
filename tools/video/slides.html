@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Both Ends slides</title>
+<style>
+  @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; src: url(../../frontend/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2) format('woff2'); }
+
+  /* The app's own palette: orange only ever means no matching receipt. */
+  :root {
+    --base: #0c1d23; --deck: #12282f; --seam: #26434c; --fine: #1d3840;
+    --paper: #e9efec; --slate: #93abb1; --dim: #6f8a91;
+    --orange: #ff7b22; --verdigris: #6cc3ae; --sand: #d4c08e;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--base); color: var(--paper); font: 400 40px/1.35 Archivo, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  section { display: none; width: 1920px; height: 1080px; padding: 130px 150px; position: relative; overflow: hidden; }
+  section:target { display: flex; flex-direction: column; }
+  h1, h2, .wide { font-stretch: 125%; letter-spacing: -0.03em; }
+  h1 { font-weight: 800; line-height: .92; }
+  h2 { font-weight: 760; font-size: 80px; line-height: 1.02; max-width: 1450px; }
+  .lede { color: var(--slate); font-size: 40px; max-width: 1250px; margin-top: 36px; }
+  .note { position: absolute; left: 150px; bottom: 150px; font-size: 26px; color: var(--dim); }
+  .brand { display: flex; align-items: center; gap: 26px; font-stretch: 125%; font-weight: 780; font-size: 46px; letter-spacing: -0.02em; }
+  .brand svg { width: 96px; height: 48px; }
+
+
+  #title, #end { justify-content: center; }
+  #title h1, #end h1 { font-size: 250px; margin-top: 30px; }
+  #title .lede { font-size: 50px; color: var(--paper); max-width: 1180px; font-weight: 500; line-height: 1.25; }
+
+  /* The same waste, reported twice. */
+  .forms { display: grid; grid-template-columns: 1fr 1fr; margin-top: 80px; border: 2px solid var(--fine); border-radius: 30px; background: var(--deck); position: relative; }
+  .forms::before { content: ''; position: absolute; top: 34px; bottom: 34px; left: 50%; border-left: 4px dashed var(--seam); }
+  .form { padding: 50px 60px; display: grid; gap: 12px; }
+  .form + .form { padding-left: 80px; }
+  .form small { font-size: 30px; color: var(--slate); }
+  .form b { font-stretch: 125%; font-weight: 780; font-size: 58px; letter-spacing: -0.02em; }
+  .form span { font-size: 34px; color: var(--slate); }
+  .form .num { font-stretch: 125%; font-weight: 800; font-size: 96px; letter-spacing: -0.04em; color: var(--paper); line-height: 1; margin-top: 10px; }
+  .form .num.gap { color: var(--orange); }
+
+  /* How it works: three steps, in order. */
+  ol.steps { list-style: none; padding: 0; margin-top: 90px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+  ol.steps li { border-top: 4px solid var(--seam); padding-top: 30px; font-size: 33px; line-height: 1.35; color: var(--slate); }
+  ol.steps b { display: block; color: var(--paper); font-stretch: 125%; font-size: 48px; font-weight: 760; letter-spacing: -0.02em; margin-bottom: 14px; }
+  ol.steps .n { display: block; color: var(--dim); font-size: 30px; margin-bottom: 12px; }
+  .stack { margin-top: auto; display: flex; flex-wrap: wrap; gap: 16px; }
+  .stack span { padding: 12px 26px; border: 2px solid var(--seam); border-radius: 999px; font-size: 28px; color: var(--slate); }
+
+  /* What it can and cannot say. */
+  #limits h2 { font-size: 92px; max-width: 1500px; }
+  ul.limits { list-style: none; padding: 0; margin-top: 90px; display: grid; gap: 30px; max-width: 1500px; }
+  ul.limits li { display: grid; grid-template-columns: 30px 1fr; gap: 28px; font-size: 38px; color: var(--slate); }
+  ul.limits li::before { content: ''; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--slate); margin-top: 14px; }
+  ul.limits b { color: var(--paper); font-weight: 650; }
+
+  #end .lede { font-size: 52px; color: var(--paper); font-weight: 500; }
+  #end .links { margin-top: 90px; display: grid; gap: 14px; font-size: 38px; color: var(--slate); }
+  #end .links b { color: var(--paper); font-weight: 600; }
+
+  /* The Devpost thumbnail, 3:2. */
+  #thumb { width: 1200px; height: 800px; padding: 80px 90px; justify-content: space-between; }
+  #thumb .figure { font-stretch: 125%; font-weight: 800; font-size: 168px; letter-spacing: -0.045em; color: var(--orange); line-height: .9; }
+  #thumb p { font-stretch: 118%; font-weight: 720; font-size: 50px; line-height: 1.08; letter-spacing: -0.02em; max-width: 960px; margin-top: 20px; }
+  #thumb .bar { display: flex; gap: 6px; height: 46px; }
+  #thumb .bar i { border-radius: 10px; }
+  .brand.small { font-size: 34px; gap: 18px; }
+  .brand.small svg { width: 70px; height: 35px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="mark" viewBox="0 0 40 20">
+    <circle cx="7" cy="10" r="5.5" fill="#e9efec" />
+    <path d="M15 10h3M22 10h3" stroke="#e9efec" stroke-width="2" stroke-linecap="round" />
+    <circle cx="33" cy="10" r="4.6" fill="none" stroke="#ff7b22" stroke-width="2.4" />
+  </symbol>
+</svg>
+
+<section id="title">
+  <div class="brand"><svg><use href="#mark" /></svg>EPA Biennial Hazardous Waste Report, 2025</div>
+  <h1>Both Ends</h1>
+  <p class="lede">The two federal records behind every hazardous waste shipment, lined up, and checked against each other.</p>
+  <p class="note">Facility names and EPA IDs are masked in this video. The site shows the public records in full.</p>
+</section>
+
+<section id="twice">
+  <h2>The same waste is reported twice, by two different facilities.</h2>
+  <div class="forms">
+    <div class="form"><small>Filed by the shipper</small><b>GM form</b><span>Tons it sent off site, and to whom</span><div class="num">120 tons</div></div>
+    <div class="form"><small>Filed by the receiver</small><b>WR form</b><span>Tons it took in, and from whom</span><div class="num gap">?</div></div>
+  </div>
+  <p class="lede">Both are public in EPA RCRAInfo, as separate rows from separate filers.</p>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><span class="n">Step 1</span><b>Join</b>Both forms are joined by shipper ID, receiver ID and cycle: 61,913 facility pairs. Mistyped IDs are repaired only when one answer is clear.</li>
+    <li><span class="n">Step 2</span><b>Attribute</b>A sparse fit across each connected group of trading partners finds which end is off, and by what factor. It needs two partners to agree.</li>
+    <li><span class="n">Step 3</span><b>Serve</b>All of it is computed ahead of time into Parquet. The site only reads. No model runs while you use it.</li>
+  </ol>
+  <div class="stack"><span>Python, pandas, SciPy</span><span>DuckDB</span><span>FastAPI</span><span>SvelteKit</span><span>MapLibre</span><span>Docker on Render</span></div>
+</section>
+
+<section id="limits">
+  <h2>A disagreement between records is not evidence of wrongdoing.</h2>
+  <ul class="limits">
+    <li><span><b>Yearly totals, not shipments.</b> The report sums a reporting year. It cannot establish custody of any one load.</span></li>
+    <li><span><b>A flag is a lead.</b> It names the likely end and factor, and the federal rows to check. One-partner cases abstain.</span></li>
+    <li><span><b>Nothing is sent.</b> The inquiry is a draft you edit. Reported IDs are never changed.</span></li>
+  </ul>
+</section>
+
+<section id="end">
+  <div class="brand"><svg><use href="#mark" /></svg></div>
+  <h1>Both Ends</h1>
+  <p class="lede">One shipment, two records, checked from both ends.</p>
+  <div class="links"><span><b>both-ends.onrender.com</b></span><span>github.com/rahulgunwanistudy-2005/bothEnds</span></div>
+</section>
+
+<section id="thumb">
+  <div class="brand small"><svg><use href="#mark" /></svg>Both Ends</div>
+  <div>
+    <div class="figure">4,319,438</div>
+    <p>tons of hazardous waste shipped in 2025 have no matching receipt on record.</p>
+  </div>
+  <div class="bar"><i style="flex: 41.5; background: var(--verdigris)"></i><i style="flex: 14.9; background: repeating-linear-gradient(-45deg, var(--sand) 0 7px, #8f8466 7px 10px)"></i><i style="flex: 43.6; background: var(--orange)"></i></div>
+</section>
+</body>
+</html>

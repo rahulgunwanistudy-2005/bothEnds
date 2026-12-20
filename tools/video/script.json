@@ -1,0 +1,52 @@
+[
+  {
+    "id": "title",
+    "slide": "title",
+    "say": "This is Both Ends. It lines up the two federal records behind every hazardous waste shipment in the United States, and shows where they do not meet."
+  },
+  {
+    "id": "twice",
+    "slide": "twice",
+    "say": "When a large generator ships hazardous waste, it reports the tons it sent to the EPA. The facility that takes the waste reports the tons it received. Two forms, filed separately, for the same waste. The public data has both, but never side by side."
+  },
+  {
+    "id": "hero",
+    "live": "hero",
+    "say": "So we compared them for the whole country, in the 2025 cycle. Shippers reported 9.9 million tons. Receivers confirm 4.1 million of them within ten percent. And 4.3 million tons have no matching receipt on record."
+  },
+  {
+    "id": "map",
+    "live": "map",
+    "say": "The map follows the largest routes. Confirmed routes stay quiet. A route with no matching receipt is drawn only halfway. Select one, and both ends of the record appear side by side."
+  },
+  {
+    "id": "pair",
+    "live": "pair",
+    "say": "Here the records disagree. The shipper reports about 48 thousand tons. The receiver reports under 3 thousand. Across ten partners, this receiver records about one eighth of what they report sending. That is the signature of gallons and pounds swapped, so the receiver's end is marked as a likely clerical slip."
+  },
+  {
+    "id": "letter",
+    "live": "letter",
+    "say": "One click drafts an inquiry, with both IDs, the cycle, both totals and the exact federal rows, ready to edit. Both Ends never sends it."
+  },
+  {
+    "id": "method",
+    "live": "method",
+    "say": "Every number can be checked. 62 and a half percent of two-sided pairs agree within ten percent, which clears our national gate. On the EPA's own answer key of mistyped facility IDs, the resolver got 51 right, abstained on 7, and got none wrong. And when we plant errors, it finds every one that two partners can see, with no false flags."
+  },
+  {
+    "id": "how",
+    "slide": "how",
+    "say": "Under the hood, the engine joins the two forms by shipper, receiver and cycle, then works out which end is off across the trade network, one connected group at a time. It flags a side only when at least two partners agree. Everything is computed ahead of time, so the site only reads, and no model runs while you use it."
+  },
+  {
+    "id": "limits",
+    "slide": "limits",
+    "say": "A disagreement between records is not evidence of wrongdoing. These are yearly totals, not proof of custody. Both Ends shows where to look, and the rows to look at."
+  },
+  {
+    "id": "end",
+    "slide": "end",
+    "say": "Both Ends. One shipment, two records, checked from both ends."
+  }
+]
