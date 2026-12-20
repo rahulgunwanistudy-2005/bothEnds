@@ -63,7 +63,7 @@ main.shell { flex: 1; }
 /* Header: the name, and the three places you can go. */
 .header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--base) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--fine); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 24px; }
-.brand { text-decoration: none; display: inline-flex; align-items: center; gap: 12px; font-stretch: 125%; font-size: 1.22rem; font-weight: 780; letter-spacing: -0.02em; }
+.brand { white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 12px; font-stretch: 125%; font-size: 1.22rem; font-weight: 780; letter-spacing: -0.02em; }
 .header nav { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--fine); border-radius: 999px; background: var(--deck); }
 .header nav a { padding: 7px 16px; border-radius: 999px; color: var(--slate); text-decoration: none; font-size: .94rem; font-weight: 520; transition: color .15s, background-color .15s; }
 .header nav a:hover { color: var(--paper); }
