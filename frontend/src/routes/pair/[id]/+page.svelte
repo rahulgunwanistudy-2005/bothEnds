@@ -75,14 +75,14 @@
 <svelte:head><title>Record pair {id} | Both Ends</title></svelte:head>
 <header class="page-heading">
   {#if pair?.shipper_id}
-    <a class="breadcrumb" href={facilityLink(pair.shipper_id)}>‹ Shipper facility</a>
+    <a class="breadcrumb" href={facilityLink(pair.shipper_id)}>Shipper facility</a>
   {:else}
-    <a class="breadcrumb" href="/ledger">‹ Records</a>
+    <a class="breadcrumb" href="/ledger">All records</a>
   {/if}
-  <h1>Federal records</h1>
+  <h1>Both records for one route</h1>
   {#if pair}
-    <p><span class="status" class:accent={pair.no_matching_receipt}>{status(pair.status)}</span>
-      <span class="subtle"> / {pair.report_cycle} cycle / Pair {id}</span>
+    <p class="meta"><span class="status" class:accent={pair.no_matching_receipt} class:disagree={pair.status === 'conflict'}>{status(pair.status)}</span>
+      <span class="subtle">{pair.report_cycle} cycle, record pair {id}</span>
     </p>
     <div class="toolbar">
       <button class="button" onclick={openLetter} bind:this={letterButton} aria-expanded={showLetter} aria-controls="draft">Draft inquiry</button>
@@ -114,7 +114,7 @@
   {:else if pair.status === 'conflict' && !pairFindings.length}
     <p class="rule-box section"><strong>Abstained.</strong> The records disagree, and the partner comparisons give insufficient evidence to attribute this pair’s difference to one side.</p>
   {/if}
-  <div class="evidence">
+  <div class="evidence perforated">
     <Evidence {pair} form="GM" rows={data.evidence.filter((row) => row.br_form === 'GM')}
       finding={pairFindings.find((item) => item.side === 'shipper')} />
     <Evidence {pair} form="WR" rows={data.evidence.filter((row) => row.br_form === 'WR')}
@@ -123,9 +123,15 @@
   <p class="subtle note">Data record numbers count CSV records after the header. The download includes every column EPA published for these records.</p>
 {/if}
 <style>
-  .evidence { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 22px; }
-  .note { margin-top: 10px; }
-  .draft textarea { width: 100%; min-height: 275px; padding: 12px; border: 1px solid var(--rule); background: white; color: var(--ink); resize: vertical; }
-  .draft .toolbar { margin-top: 8px; }
-  @media (max-width: 680px) { .evidence { grid-template-columns: minmax(0, 1fr); } }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+  .evidence { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 26px; }
+  .evidence::before { top: 24px; bottom: 24px; }
+  .note { margin-top: 14px; font-size: .88rem; }
+  .draft { border-color: var(--seam); }
+  .draft h2 { margin-bottom: 14px; }
+  .draft textarea { width: 100%; min-height: 300px; padding: 16px 18px; border: 1px solid var(--seam); border-radius: var(--radius-inner); background: var(--base); color: var(--paper); line-height: 1.6; font-size: .9rem; resize: vertical; font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+  .draft textarea:focus-visible { outline: 0; border-color: var(--slate); }
+  .draft .toolbar { margin-top: 12px; }
+  .draft [role='status'] { color: var(--verdigris); font-size: .9rem; }
+  @media (max-width: 760px) { .evidence { grid-template-columns: minmax(0, 1fr); gap: 16px; } .evidence::before { display: none; } }
 </style>

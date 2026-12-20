@@ -25,9 +25,9 @@
 
 <svelte:head><title>{site?.handler_name ?? 'Facility'} | Both Ends</title></svelte:head>
 <header class="page-heading">
-  <a class="breadcrumb" href="/ledger">‹ Records</a>
+  <a class="breadcrumb" href="/ledger">All records</a>
   <h1>{site?.handler_name ?? 'Facility ledger'}</h1>
-  <p class="subtle"><span class="mono">{id}</span>{#if site} / {site.location_city ? `${site.location_city}, ` : ''}{stateName(site.state)}{/if}</p>
+  <p class="subtle"><span class="mono">EPA ID {id}</span>{#if site}<span class="place">{site.location_city ? `${site.location_city}, ` : ''}{stateName(site.state)}</span>{/if}</p>
 </header>
 
 {#if error}
@@ -39,29 +39,28 @@
     <div class="role-bar toolbar">
       <h2 id="records-heading">Compare both ends</h2>
       {#if site.roles.length > 1}
-        <nav class="toolbar" aria-label="Facility role">
+        <nav class="roles" aria-label="Facility role">
           {#each site.roles as item}
-            <a class="button" class:outline={selected !== item.side} aria-current={selected === item.side ? 'page' : undefined}
-               href={facilityLink(id, item.side)}>As {item.side}</a>
+            <a aria-current={selected === item.side ? 'page' : undefined} href={facilityLink(id, item.side)}>As {item.side}</a>
           {/each}
         </nav>
       {/if}
     </div>
-    <div class="comparison" aria-label="Facility record comparison">
+    <div class="comparison perforated" aria-label="Facility record comparison">
       <div class:marked={finding?.side === 'shipper'}>
-        <span class="subtle">GM form</span>
+        <span class="form">Shipper’s GM form</span>
         <h3>{selected === 'shipper' ? 'They say shipped' : 'Partners say shipped'}</h3>
-        {#if finding?.side === 'shipper'}<strong>Likely clerical slip</strong>{/if}
+        {#if finding?.side === 'shipper'}<strong class="slip">Likely clerical slip on this end</strong>{/if}
       </div>
       <div class:marked={finding?.side === 'receiver'}>
-        <span class="subtle">WR form</span>
+        <span class="form">Receiver’s WR form</span>
         <h3>{selected === 'shipper' ? 'Partners say received' : 'They say received'}</h3>
-        {#if finding?.side === 'receiver'}<strong>Likely clerical slip</strong>{/if}
+        {#if finding?.side === 'receiver'}<strong class="slip">Likely clerical slip on this end</strong>{/if}
       </div>
     </div>
     {#if finding}
       <div class="finding rule-box">
-        <p>The model flags the <strong>{finding.side} record</strong> at <strong class="num">{finding.factor}×</strong> its inferred baseline. <strong>{finding.partners} partners</strong> support the estimate.</p>
+        <p class="factor"><strong class="num">{finding.factor}×</strong><span>The model flags the <strong>{finding.side} record</strong> at {finding.factor} times its inferred baseline. <strong>{finding.partners} partners</strong> support the estimate.</span></p>
         {#if finding.fingerprint}<p>Possible explanation: {finding.fingerprint}.</p>{/if}
         <details><summary>Open the supporting record pairs</summary>
           <ul>{#each finding.evidence as key}<li><a href={pairLink(key)}>Record pair {key}</a></li>{/each}</ul>
@@ -85,17 +84,33 @@
 {/if}
 
 <style>
-  h1 { overflow-wrap: anywhere; max-width: 26ch; }
-  .role-bar { justify-content: space-between; margin-bottom: 13px; }
+  h1 { overflow-wrap: anywhere; max-width: 24ch; }
+  .page-heading p { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .role-bar { justify-content: space-between; margin-bottom: 16px; }
   .role-bar h2 { margin: 0; }
-  .comparison { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); background: var(--sheet); }
-  .comparison > div { padding: 14px; border-top: 3px solid transparent; }
-  .comparison > div + div { border-left: 1px solid var(--rule); }
-  .comparison .marked { border-top-color: var(--dark); background: #e7ece2; }
-  .comparison h3 { margin-top: 4px; }
-  .comparison strong { display: block; font-size: .9rem; margin-top: 7px; }
-  .finding { margin-top: 10px; }
-  .finding details { margin-top: 8px; }
-  .finding ul { display: flex; gap: 8px 23px; flex-wrap: wrap; }
-  .count { margin: 20px 0 8px; }
+  .roles { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--seam); border-radius: 999px; }
+  .roles a { padding: 6px 16px; border-radius: 999px; text-decoration: none; color: var(--slate); font-size: .9rem; text-transform: capitalize; }
+  .roles a:hover { color: var(--paper); }
+  .roles a[aria-current] { background: var(--paper); color: var(--base); }
+  .comparison { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--fine); border-radius: var(--radius-panel); background: var(--deck); overflow: hidden; }
+  .comparison > div { padding: 22px 24px; display: grid; gap: 6px; align-content: start; }
+  .comparison > div:last-child { padding-left: 34px; }
+  .comparison .marked { background: color-mix(in srgb, var(--sand) 9%, var(--deck)); }
+  .form { font-size: .84rem; color: var(--slate); }
+  .comparison h3 { font-stretch: 118%; font-size: 1.35rem; font-weight: 700; }
+  .slip { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--sand); }
+  .slip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .finding { margin-top: 12px; }
+  .factor { display: flex; gap: 20px; align-items: center; }
+  .factor > strong { font-stretch: 125%; font-size: 2.4rem; font-weight: 800; color: var(--sand); letter-spacing: -0.03em; line-height: 1; }
+  .finding p + p { margin-top: 10px; }
+  .finding details { margin-top: 14px; }
+  .finding ul { display: flex; gap: 8px 22px; flex-wrap: wrap; padding: 12px 0 0; margin: 0; list-style: none; }
+  .count { margin: 28px 0 10px; }
+  @media (max-width: 620px) {
+    .comparison > div { padding: 16px; }
+    .comparison > div:last-child { padding-left: 22px; }
+    .comparison h3 { font-size: 1.05rem; }
+    .factor { flex-direction: column; align-items: start; gap: 8px; }
+  }
 </style>

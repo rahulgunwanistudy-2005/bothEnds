@@ -37,11 +37,17 @@
               </td>
             {/if}
             <td class="number"><a href={pairLink(row.pair_id) + '#gm'}>{exactTons(row.shipped_tons)}</a></td>
-            <td class="number"><a href={pairLink(row.pair_id) + '#wr'}>{exactTons(row.received_tons)}</a></td>
-            <td><a class:accent={row.no_matching_receipt} href={pairLink(row.pair_id)}>{status(row.status)}</a></td>
+            <td class="number"><a href={pairLink(row.pair_id) + '#wr'} class:accent={row.no_matching_receipt}>{exactTons(row.received_tons)}</a></td>
+            <td><a class="status" class:accent={row.no_matching_receipt} class:disagree={row.status === 'conflict'} class:quiet={row.status === 'unannounced'} href={pairLink(row.pair_id)}>{status(row.status)}</a></td>
           </tr>
         {/each}
       </tbody>
     </table>
   </div>
 {/if}
+
+<style>
+  .status { font-weight: 560; font-size: .88rem; white-space: nowrap; }
+  .status.quiet { color: var(--slate); }
+  td :global(a) { font-weight: 520; }
+</style>

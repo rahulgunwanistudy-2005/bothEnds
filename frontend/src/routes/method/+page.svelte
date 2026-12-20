@@ -24,9 +24,9 @@
 
 <svelte:head><title>Method | Both Ends</title></svelte:head>
 <header class="page-heading">
-  <a href="/" class="breadcrumb">‹ Overview</a>
+  <a href="/" class="breadcrumb">Overview</a>
   <h1>How the records are compared</h1>
-  <p class="subtle">Two EPA forms, one facility pair, one reporting cycle.</p>
+  <p class="subtle">Two EPA forms, one facility pair, one reporting cycle. Every figure here can be rebuilt from the public files.</p>
 </header>
 
 {#if error}
@@ -72,7 +72,7 @@
         </div>
       {/each}
     </details>
-    <p class="subtle">Appendix F, Attachment 1 of the EPA’s January 2025 National Capacity Assessment supplies the corrections. The starter transcription includes 58 cases and omits three with the same truncated ID printed twice. <a href={method.answer_source}>Open Appendix F ↗</a></p>
+    <p class="subtle">Appendix F, Attachment 1 of the EPA’s January 2025 National Capacity Assessment supplies the corrections. The starter transcription includes 58 cases and omits three with the same truncated ID printed twice. <a href={method.answer_source}>Open Appendix F</a></p>
   </section>
 
   <section id="candidate-ids" class="section method-section">
@@ -105,7 +105,7 @@
     <h2>What the comparison can establish</h2>
     <p>The ledger joins federal off-site GM rows and WR rows on shipper ID, receiver ID and report cycle. “Tons confirmed” sums shipper tons for pairs within 10%, using shipper tons as the denominator. “No matching receipt on record” sums shipper tons where the pair’s WR total is zero.</p>
     <p>The model estimates reporting offsets in each connected component of the two-sided trade graph. A published flag requires a factor beyond 10<sup>0.2</sup> in either direction and support from at least two independent partners. A flag is a hypothesis to check with the underlying filings. The app preserves the reported facility IDs.</p>
-    <p>The Biennial Report aggregates site activity for a reporting year. Facility participation, report revisions, exclusions and ID differences all affect matching. Annual tonnage comparisons cannot establish custody of individual shipments. <a href="https://usepa.github.io/hwip/data/waste-report-faq/">EPA reporting FAQ ↗</a></p>
+    <p>The Biennial Report aggregates site activity for a reporting year. Facility participation, report revisions, exclusions and ID differences all affect matching. Annual tonnage comparisons cannot establish custody of individual shipments. <a href="https://usepa.github.io/hwip/data/waste-report-faq/">Read the EPA reporting FAQ</a></p>
     <p>The interactive map shows up to 50 large geocoded pairs in each status. Coordinates come from the public EPA Handler export. Arcs show reporting relationships and approximate direction. The ledger contains the full published set.</p>
   </section>
 
@@ -118,15 +118,18 @@
 {/if}
 
 <style>
-  .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .method-grid section { background: var(--sheet); border: 1px solid var(--rule); border-top: 3px solid var(--dark); padding: 16px; }
-  .score { font-family: var(--display); font-weight: 600; font-size: 3.7rem; line-height: 1; margin: 8px 0; }
-  .method-grid .subtle { margin-top: 8px; }
-  .method-section { border-top: 1px solid var(--rule); padding-top: 15px; }
-  .method-section p { margin: 9px 0; }
-  .reading p { max-width: 76ch; }
-  details summary { cursor: pointer; font-weight: 650; }
-  details h3 { margin: 12px 0; }
-  pre { background: #e7ebe2; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  @media(max-width: 620px) { .method-grid { grid-template-columns: 1fr; gap: 0; } }
+  .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .method-grid section { background: var(--deck); border: 1px solid var(--fine); border-radius: var(--radius-panel); padding: 26px 28px; display: grid; gap: 10px; align-content: start; }
+  .method-grid h2 { margin: 0; font-size: 1.15rem; font-stretch: 112%; color: var(--slate); font-weight: 600; letter-spacing: -0.01em; }
+  .score { font-stretch: 125%; font-weight: 800; font-size: clamp(3rem, 6vw, 4.8rem); letter-spacing: -0.04em; line-height: 1; margin: 4px 0 6px; }
+  .score a { text-decoration: none; color: var(--verdigris); }
+  .score a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .method-section { border-top: 1px solid var(--fine); padding-top: 28px; margin-top: 40px; }
+  .method-section p { margin: 12px 0; max-width: 76ch; }
+  .method-section .table-wrap { margin-top: 14px; }
+  details h3 { margin: 18px 0 10px; }
+  details .mono { color: var(--slate); font-size: .88rem; line-height: 1.7; }
+  pre { background: var(--deck); border: 1px solid var(--fine); border-radius: var(--radius-inner); padding: 18px 20px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .88rem; line-height: 1.6; color: var(--verdigris); }
+  code.mono { font-size: .9em; padding: 2px 6px; background: var(--deck); border-radius: 6px; }
+  @media(max-width: 620px) { .method-grid { grid-template-columns: 1fr; } .method-grid section { padding: 20px; } }
 </style>

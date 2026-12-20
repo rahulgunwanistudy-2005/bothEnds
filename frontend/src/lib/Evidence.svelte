@@ -10,10 +10,10 @@
 
 <section id={form.toLowerCase()} aria-labelledby={`${form}-heading`} class:marked={finding}>
   <div class="heading">
-    <span class="subtle">{form} · {shipped ? 'Shipper’s record' : 'Receiver’s record'}</span>
+    <span class="form">{shipped ? 'Shipper’s GM form' : 'Receiver’s WR form'}</span>
     <h2 id={`${form}-heading`}>{shipped ? 'They say shipped' : 'Partner says received'}</h2>
-    <div class="num amount">{exactTons(amount)} <span>U.S. tons</span></div>
-    {#if id}<a href={facilityLink(id, shipped ? 'shipper' : 'receiver')}>{name || id}</a> <span class="mono subtle">{id}</span>{/if}
+    <div class="num amount" class:none={!shipped && pair.no_matching_receipt}>{exactTons(amount)} <span>U.S. tons</span></div>
+    {#if id}<p class="who"><a href={facilityLink(id, shipped ? 'shipper' : 'receiver')}>{name || id}</a> <span class="mono subtle">{id}</span></p>{/if}
   </div>
   {#if finding}
     <p class="marker"><strong>Likely clerical slip.</strong> {finding.factor}× estimated factor across {finding.partners} supporting partners. <a href={facilityLink(id, finding.side)}>See supporting pairs</a>.</p>
@@ -23,12 +23,12 @@
   {:else}
     <div class="table-wrap">
       <table class="data-table">
-        <thead><tr><th scope="col">Federal row and description</th><th scope="col" class="number">Tons</th></tr></thead>
+        <thead><tr><th scope="col">Federal row and waste description</th><th scope="col" class="number">Tons</th></tr></thead>
         <tbody>
           {#each rows.slice(0, visible) as row (`${row.source_file}#${row.source_record}`)}
             <tr>
               <td>
-                <small class="mono">{row.source_file} / {row.source_record}</small>
+                <small class="mono">{row.source_file}, record {row.source_record}</small>
                 <div>{row.description || 'Description unlisted'}</div>
                 {#if row.form_code || row.management_method}<small>{row.form_code || '—'} / {row.management_method || '—'}</small>{/if}
               </td>
@@ -43,13 +43,16 @@
 </section>
 
 <style>
-  section { min-width: 0; background: var(--sheet); border-top: 3px solid var(--rule); scroll-margin-top: 12px; }
-  section.marked { border-top-color: var(--dark); }
-  .heading { padding: 12px 13px 15px; }
-  .heading h2 { margin: 3px 0 7px; }
-  .amount { font-family: var(--display); font-size: 2.4rem; font-weight: 600; line-height: 1; margin-bottom: 8px; }
-  .amount span { font-family: 'Source Sans 3 Variable', sans-serif; font-size: .96rem; font-weight: 400; white-space: nowrap; }
-  .marker { background: #e7ece2; padding: 9px 13px; }
-  .empty { padding-inline: 13px; }
-  .more { margin: 10px; }
+  section { min-width: 0; scroll-margin-top: 84px; }
+  .heading { padding: 4px 0 18px; display: grid; gap: 6px; }
+  .form { font-size: .86rem; color: var(--slate); }
+  .heading h2 { margin: 0; }
+  .amount { font-stretch: 125%; font-size: clamp(2rem, 3.6vw, 2.9rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; margin: 6px 0 4px; }
+  .amount.none { color: var(--orange); }
+  .amount span { font-stretch: 100%; font-size: .95rem; font-weight: 400; letter-spacing: 0; color: var(--slate); white-space: nowrap; }
+  .who { display: flex; flex-wrap: wrap; gap: 4px 12px; font-weight: 560; }
+  .marker { margin-bottom: 14px; padding: 14px 16px; border-radius: var(--radius-inner); background: color-mix(in srgb, var(--sand) 12%, var(--deck)); border: 1px solid color-mix(in srgb, var(--sand) 35%, var(--fine)); line-height: 1.5; }
+  .marker strong { color: var(--sand); }
+  .empty { padding: 22px 20px; border: 1px dashed var(--seam); border-radius: var(--radius-inner); }
+  .more { margin-top: 12px; }
 </style>
