@@ -5,7 +5,6 @@ __pycache__/
 frontend/node_modules/
 frontend/.svelte-kit/
 frontend/build/
-.deployxa/
 *.zip
 
 frontend/static/_atlas.json

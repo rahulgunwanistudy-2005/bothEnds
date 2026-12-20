@@ -1,0 +1,10 @@
+# Render Blueprint: one Docker web service, no database, no secrets.
+services:
+  - type: web
+    name: both-ends
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true

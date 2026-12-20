@@ -1,5 +1,4 @@
 .git
-.deployxa
 .venv
 **/__pycache__
 .pytest_cache
@@ -8,3 +7,9 @@ frontend/.svelte-kit
 frontend/build
 frontend/static/_atlas.json
 *.zip
+both-ends
+build-kit
+BUILD_PROMPT.md
+VALIDATION_OUTPUT.txt
+build-video
+tools
