@@ -1,10 +1,11 @@
-<span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+<!-- Two ends of one shipment: the shipper's record, a gap, the receiver's. -->
+<svg class="brand-mark" viewBox="0 0 40 20" aria-hidden="true">
+  <circle cx="7" cy="10" r="5.5" fill="currentColor" />
+  <path d="M15 10h3M22 10h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+  <circle cx="33" cy="10" r="4.6" fill="none" stroke="var(--orange)" stroke-width="2.4" />
+</svg>
 <span>Both Ends</span>
 
 <style>
-  .brand-mark { position: relative; display: inline-block; width: 25px; height: 21px; flex: none; }
-  i { position: absolute; top: 1px; width: 8px; height: 19px; border: 2px solid currentColor; }
-  i:first-child { left: 2px; border-right: 0; }
-  i:last-child { right: 2px; border-left: 0; }
-  .brand-mark::after { content: ''; position: absolute; top: 10px; left: 5px; width: 15px; border-top: 2px solid currentColor; }
+  .brand-mark { width: 38px; height: 19px; flex: none; }
 </style>
