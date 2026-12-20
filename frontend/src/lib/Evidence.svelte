@@ -16,7 +16,7 @@
     {#if id}<p class="who"><a href={facilityLink(id, shipped ? 'shipper' : 'receiver')}>{name || id}</a> <span class="mono subtle">{id}</span></p>{/if}
   </div>
   {#if finding}
-    <p class="marker"><strong>Likely clerical slip.</strong> {finding.factor}× estimated factor across {finding.partners} supporting partners. <a href={facilityLink(id, finding.side)}>See supporting pairs</a>.</p>
+    <p class="marker"><strong>Likely clerical slip on this end.</strong> {finding.partners} partners support an estimated factor of {finding.factor}×{#if finding.fingerprint}, which matches {finding.fingerprint}{/if}. <a href={facilityLink(id, finding.side)}>See the supporting pairs</a>.</p>
   {/if}
   {#if !rows.length}
     <p class="empty">{shipped ? 'No off-site GM rows for this pair.' : 'No matching receipt on record for this pair.'}</p>
