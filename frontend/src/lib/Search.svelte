@@ -51,7 +51,7 @@
         <ul aria-label="Matching facilities">
           {#each results as item (item.facility_id)}
             <li><a href={facilityLink(item.facility_id)}>{item.handler_name}
-              <small>{item.facility_id} {item.state}</small>
+              <small>{item.facility_id}{item.location_city ? `, ${item.location_city}` : ''}{item.state ? `, ${item.state}` : ''}</small>
             </a></li>
           {/each}
         </ul>
@@ -61,13 +61,20 @@
 </div>
 
 <style>
-  .search { position: relative; width: min(320px, 100%); }
-  .search-label { display: block; font-size: .86rem; font-weight: 650; margin-bottom: 4px; }
-  input { width: 100%; min-height: 41px; border: 1px solid #a8b0a4; background: var(--sheet); padding: 8px 12px; color: var(--ink); border-radius: 0; }
-  .results { position: absolute; z-index: 8; inset: 100% 0 auto; background: var(--sheet); border: 1px solid var(--rule); box-shadow: 0 4px 8px #222e281a; max-height: 330px; overflow: auto; }
-  ul { padding: 0; margin: 0; list-style: none; }
-  li + li { border-top: 1px solid var(--fine); }
-  a, p { display: block; padding: 9px 11px; }
-  a:focus-visible { outline-offset: -3px; }
-  small { color: var(--muted); display: block; }
+  .search { position: relative; width: min(360px, 100%); }
+  .search-label { display: block; font-size: .84rem; color: var(--slate); margin-bottom: 6px; }
+  input { width: 100%; min-height: 44px; border: 1px solid var(--seam); border-radius: 999px; background: var(--deck); padding: 9px 18px 9px 42px; color: var(--paper);
+    background-image: radial-gradient(circle at 50% 50%, transparent 4.5px, var(--slate) 5px, var(--slate) 6.3px, transparent 6.8px);
+    background-size: 16px 16px; background-position: 16px 50%; background-repeat: no-repeat; transition: border-color .15s; }
+  input::placeholder { color: var(--dim); }
+  input:hover { border-color: var(--slate); }
+  input:focus-visible { outline: 0; border-color: var(--paper); }
+  .results { position: absolute; z-index: 8; inset: calc(100% + 6px) 0 auto; background: var(--deck-raised); border: 1px solid var(--seam); border-radius: 14px; box-shadow: 0 18px 40px -12px #00000099; max-height: 340px; overflow: auto; }
+  ul { padding: 6px; margin: 0; list-style: none; }
+  a, p { display: block; padding: 10px 12px; }
+  p { color: var(--slate); }
+  a { text-decoration: none; border-radius: 9px; font-weight: 560; font-size: .94rem; }
+  a:hover { background: var(--seam); }
+  a:focus-visible { outline-offset: -2px; }
+  small { color: var(--slate); display: block; font-weight: 400; margin-top: 2px; font-variant-numeric: tabular-nums; }
 </style>
