@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+frontend/node_modules/
+frontend/.svelte-kit/
+frontend/build/
+.deployxa/
+*.zip
+
+frontend/static/_atlas.json
+
+# Hackathon build kit: kept locally, never committed
+/both-ends/
+/build-kit/
+/BUILD_PROMPT.md
+/VALIDATION_OUTPUT.txt
+
+# Demo video working files
+/build-video/
+/tools/video/node_modules/
