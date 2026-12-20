@@ -2,6 +2,10 @@
 
 Both Ends compares what facilities reported shipping and receiving in the U.S. EPA Biennial Hazardous Waste Report. Start with national tonnage, follow a route to a facility and review the federal rows behind the comparison. The app can fill an editable inquiry with the relevant IDs, cycle, totals and row references.
 
+**Live:** [both-ends.onrender.com](https://both-ends.onrender.com)
+
+![The overview](docs/media/gallery/02-overview.jpg)
+
 ## Run
 
 Requires Node.js 24, Python 3.11 and [uv](https://docs.astral.sh/uv/). From a checkout with the published snapshot, run **`make run`** and open [localhost:8000](http://localhost:8000). `make test` runs the engine test suite. `GET /health` reports readiness and the loaded cycle.
